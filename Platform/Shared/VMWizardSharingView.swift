@@ -35,9 +35,7 @@ struct VMWizardSharingView: View {
             }
         }
         #if os(iOS)
-        .fullScreenCover(isPresented: $isFileImporterPresented) {
-            SafeDocumentPicker(allowedContentTypes: [.folder], onPickSingle: processDirectory)
-        }
+        .safeFileImporter(isPresented: $isFileImporterPresented, allowedContentTypes: [.folder], onCompletion: processDirectory)
         #else
         .fileImporter(isPresented: $isFileImporterPresented, allowedContentTypes: [.folder], onCompletion: processDirectory)
         #endif

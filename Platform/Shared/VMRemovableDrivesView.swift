@@ -79,9 +79,7 @@ struct VMRemovableDrivesView: View {
                     }
                 }
                 #if os(iOS)
-                .fullScreenCover(isPresented: $shareDirectoryFileImportPresented) {
-                    SafeDocumentPicker(allowedContentTypes: [Self.shareDirectoryUTType], onPickSingle: selectShareDirectory)
-                }
+                .safeFileImporter(isPresented: $shareDirectoryFileImportPresented, allowedContentTypes: [Self.shareDirectoryUTType], onCompletion: selectShareDirectory)
                 #else
                 .fileImporter(isPresented: $shareDirectoryFileImportPresented, allowedContentTypes: [Self.shareDirectoryUTType], onCompletion: selectShareDirectory)
                 #endif
@@ -177,19 +175,10 @@ struct VMRemovableDrivesView: View {
             }
         }
         #if os(iOS)
-        .fullScreenCover(isPresented: $diskImageFileImportPresented) {
-            SafeDocumentPicker(allowedContentTypes: [Self.diskImageUTType]) { result in
-                if let currentDrive = self.currentDrive {
-                    switch result {
-                    case .success(let urls):
-                        if let url = urls.first {
-                            selectRemovableImage(forDrive: currentDrive, result: .success(url))
-                        }
-                    case .failure(let error):
-                        selectRemovableImage(forDrive: currentDrive, result: .failure(error))
-                    }
-                    self.currentDrive = nil
-                }
+        .safeFileImporter(isPresented: $diskImageFileImportPresented, allowedContentTypes: [Self.diskImageUTType]) { result in
+            if let currentDrive = self.currentDrive {
+                selectRemovableImage(forDrive: currentDrive, result: result)
+                self.currentDrive = nil
             }
         }
         #endif

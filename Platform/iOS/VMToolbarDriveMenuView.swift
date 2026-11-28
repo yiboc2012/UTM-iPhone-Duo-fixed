@@ -84,19 +84,16 @@ struct VMToolbarDriveMenuView: View {
             }
         } label: {
             Label("Disk", systemImage: "opticaldisc")
-        }.fullScreenCover(isPresented: $isFileImporterShown) {
-            SafeDocumentPicker(allowedContentTypes: isSelectingShare ? [.folder] : [.item]) { result in
-                switch result {
-                case .success(let urls):
-                    guard let success = urls.first else { return }
-                    if isSelectingShare {
-                        changeSharedDirectory(to: success)
-                    } else if let drive = selectedDrive {
-                        changeDriveImage(for: drive, with: success)
-                    }
-                case .failure(let failure):
-                    session.nonfatalError = failure.localizedDescription
+        }.safeFileImporter(isPresented: $isFileImporterShown, allowedContentTypes: isSelectingShare ? [.folder] : [.item]) { result in
+            switch result {
+            case .success(let success):
+                if isSelectingShare {
+                    changeSharedDirectory(to: success)
+                } else if let drive = selectedDrive {
+                    changeDriveImage(for: drive, with: success)
                 }
+            case .failure(let failure):
+                session.nonfatalError = failure.localizedDescription
             }
         }
         .onChange(of: isRefreshRequired) { _ in

@@ -95,12 +95,7 @@ struct VMSettingsView: View {
                 }
                 .accessibilityIdentifier(UTMAccessibilityID.Settings.save)
             })
-            .fullScreenCover(isPresented: $globalFileImporterShim.isPresented) {
-                SafeDocumentPicker(
-                    allowedContentTypes: globalFileImporterShim.allowedContentTypes,
-                    onPickSingle: globalFileImporterShim.onCompletion
-                )
-            }
+            .safeFileImporter(isPresented: $globalFileImporterShim.isPresented, allowedContentTypes: globalFileImporterShim.allowedContentTypes, onCompletion: globalFileImporterShim.onCompletion)
         }.environmentObject(globalFileImporterShim)
         .disabled(data.busy)
         .overlay(BusyOverlay())

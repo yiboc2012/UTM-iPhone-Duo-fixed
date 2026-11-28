@@ -76,9 +76,7 @@ struct ContentView: View {
             }
         }
         #if os(iOS)
-        .fullScreenCover(isPresented: $openSheetPresented) {
-            SafeDocumentPicker(allowedContentTypes: [.UTM, .UTMextension], allowsMultipleSelection: true, onPick: selectImportedUTM)
-        }
+        .safeFileImporter(isPresented: $openSheetPresented, allowedContentTypes: [.UTM, .UTMextension], allowsMultipleSelection: true, onCompletion: selectImportedUTM)
         #else
         .fileImporter(isPresented: $openSheetPresented, allowedContentTypes: [.UTM, .UTMextension], allowsMultipleSelection: true, onCompletion: selectImportedUTM)
         #endif

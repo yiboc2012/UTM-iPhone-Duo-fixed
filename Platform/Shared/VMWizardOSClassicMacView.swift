@@ -92,18 +92,15 @@ struct VMWizardOSClassicMacView: View {
             }
         }
         #if os(iOS)
-        .fullScreenCover(isPresented: $isFileImporterPresented) {
-            SafeDocumentPicker(allowedContentTypes: [.data]) { result in
-                wizardState.busyWorkAsync {
-                    let urls = try result.get()
-                    guard let url = urls.first else { return }
-                    await MainActor.run {
-                        switch selectImage {
-                        case .bios:
-                            wizardState.quadra800RomUrl = url
-                        case .bootImage:
-                            wizardState.bootImageURL = url
-                        }
+        .safeFileImporter(isPresented: $isFileImporterPresented, allowedContentTypes: [.data]) { (result: Result<URL, Error>) in
+            wizardState.busyWorkAsync {
+                let url = try result.get()
+                await MainActor.run {
+                    switch selectImage {
+                    case .bios:
+                        wizardState.quadra800RomUrl = url
+                    case .bootImage:
+                        wizardState.bootImageURL = url
                     }
                 }
             }

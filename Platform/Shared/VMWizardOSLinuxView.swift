@@ -150,9 +150,7 @@ struct VMWizardOSLinuxView: View {
             
         }
         #if os(iOS)
-        .fullScreenCover(isPresented: $isFileImporterPresented) {
-            SafeDocumentPicker(allowedContentTypes: [.data], onPickSingle: processImage)
-        }
+        .safeFileImporter(isPresented: $isFileImporterPresented, allowedContentTypes: [.data], onCompletion: processImage)
         #else
         .fileImporter(isPresented: $isFileImporterPresented, allowedContentTypes: [.data], onCompletion: processImage)
         #endif
